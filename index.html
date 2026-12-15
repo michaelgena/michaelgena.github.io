@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Handoff — Michael Gena</title>
+<meta name="description" content="The Handoff: What You Leave for the Person Who Inherits Your Life. A short, practical book and a free workbook by Michael Gena.">
+<meta property="og:title" content="The Handoff — Michael Gena">
+<meta property="og:description" content="In eleven years, someone will open your front door with your key. They inherited everything. They consented to nothing.">
+<meta property="og:image" content="cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/crimson-text@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/crimson-text@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/crimson-text@5/600.css">
+<style>
+  :root{
+    --brown:#534240; --brown-deep:#3f322f; --rose:#9e7c70; --rose-soft:#c9ab9e;
+    --cream:#f0e4d0; --paper:#f7f1e8; --ink:#2b2321; --muted:#6d5d58;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Crimson Text",Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);font-size:20px;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .narrow{max-width:680px}
+
+  /* Header */
+  header{background:var(--brown);color:var(--cream)}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:18px}
+  nav .name{letter-spacing:.04em}
+  nav .links a{margin-left:22px;text-decoration:none;opacity:.85}
+  nav .links a:hover{opacity:1;text-decoration:underline}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:56px 0 84px}
+  .hero h1{font-weight:600;font-size:76px;line-height:1;margin:0 0 14px;letter-spacing:-.01em}
+  .hero .sub{font-style:italic;font-size:26px;line-height:1.25;margin:0 0 30px;color:#e6d5c2}
+  .hero .hook{font-size:22px;margin:0 0 34px;max-width:30em;color:#eadccb}
+  .cover{width:100%;max-width:360px;justify-self:center;box-shadow:0 24px 60px rgba(0,0,0,.45);border-radius:2px;display:block}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:3px;font-size:19px;text-decoration:none;font-family:inherit;cursor:pointer;border:1px solid var(--cream)}
+  .btn.primary{background:var(--cream);color:var(--brown-deep)}
+  .btn.primary:hover{background:#fff7ea}
+  .btn.ghost{background:transparent;color:var(--cream)}
+  .btn.ghost:hover{background:rgba(240,228,208,.1)}
+  .formats{margin-top:14px;font-size:16px;opacity:.75}
+
+  /* Sections */
+  section{padding:80px 0}
+  h2{font-weight:600;font-size:40px;line-height:1.15;margin:0 0 22px;color:var(--brown-deep)}
+  p{margin:0 0 18px}
+  .lead{font-size:23px}
+  .eyebrow{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin:0 0 10px}
+
+  .domains{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+  .domain{border-top:2px solid var(--rose);padding-top:14px}
+  .domain h3{margin:0 0 6px;font-weight:600;font-size:22px;color:var(--brown-deep)}
+  .domain p{font-size:17px;color:var(--muted);margin:0}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 16px 52px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;border:1px solid var(--rose);color:var(--brown);display:flex;align-items:center;justify-content:center;font-size:18px}
+
+  /* Quote band */
+  .band{background:var(--brown);color:var(--cream);text-align:center;padding:70px 0}
+  .band blockquote{margin:0 auto;max-width:760px;font-style:italic;font-size:34px;line-height:1.3}
+  .band cite{display:block;margin-top:14px;font-style:normal;font-size:17px;opacity:.7}
+
+  /* Workbook */
+  .workbook{background:#efe4d6}
+  .wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .parts{columns:1;padding-left:22px;margin:8px 0 0;color:var(--muted);font-size:19px}
+  .parts li{margin-bottom:4px}
+  .card{background:var(--paper);border:1px solid #dccbb9;padding:30px 30px 26px;border-radius:4px}
+  .card h3{margin:0 0 8px;font-size:26px;font-weight:600;color:var(--brown-deep)}
+  label.field{display:block;font-size:16px;color:var(--muted);margin:16px 0 6px}
+  input[type=email],input[type=text]{width:100%;padding:12px 14px;font:inherit;font-size:19px;border:1px solid #cbb7a5;border-radius:3px;background:#fffdf9;color:var(--ink)}
+  input:focus{outline:2px solid var(--rose);outline-offset:1px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--muted);margin:16px 0 20px}
+  .consent input{margin-top:4px}
+  .card .btn.primary{background:var(--brown);color:var(--cream);border-color:var(--brown);width:100%}
+  .card .btn.primary:hover{background:var(--brown-deep)}
+  .msg{font-size:16px;margin-top:12px;min-height:1em;color:#8a3b2e}
+  .thanks{display:none}
+  .thanks .btn.primary{margin-top:10px}
+
+  /* Author */
+  .author{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
+  .author img{width:200px;height:200px;object-fit:cover;border-radius:2px}
+
+  footer{background:var(--brown-deep);color:#d9c9b7;font-size:16px;padding:36px 0}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  footer a{color:#f0e4d0}
+  .privacy{margin-top:18px;font-size:14px;opacity:.7;max-width:760px}
+
+  @media (max-width:860px){
+    body{font-size:19px}
+    .hero{grid-template-columns:1fr;gap:36px;padding:28px 0 64px}
+    .hero h1{font-size:56px}
+    .hero .sub{font-size:24px}
+    .cover{max-width:200px;order:-1}
+    .domains{grid-template-columns:1fr 1fr}
+    .wb-grid,.author{grid-template-columns:1fr}
+    .author img{width:150px;height:150px}
+    nav .links{display:none}
+    section{padding:60px 0}
+    .band blockquote{font-size:27px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <span class="name">Michael Gena</span>
+      <span class="links"><a href="#book">The book</a><a href="#workbook">Free workbook</a><a href="#author">Author</a></span>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>The Handoff</h1>
+        <p class="sub">What You Leave for the Person Who Inherits Your Life</p>
+        <p class="hook">In eleven years, someone will open your front door with your key and live with every decision you’re making this week. They inherited everything. They consented to nothing.</p>
+        <div class="btns">
+          <a class="btn primary" href="#workbook">Get the free workbook</a>
+          <a class="btn ghost" id="buy-hero" href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">Buy on Amazon</a>
+        </div>
+        <div class="formats">Kindle and paperback</div>
+      </div>
+      <img class="cover" src="cover.jpg" alt="Cover of The Handoff by Michael Gena: a blurred figure walking along a shoreline at dusk">
+    </div>
+  </div>
+</header>
+
+<section id="book">
+  <div class="wrap narrow">
+    <p class="eyebrow">The book</p>
+    <h2>You hit the goals. Why does it feel like nothing?</h2>
+    <p class="lead">You’re competent. Your life works. You set goals in your twenties, you hit most of them — and each one produced about four days of feeling before the flatness came back.</p>
+    <p>The diagnosis isn’t that something in you has gone soft. Those goals were addressed to a person who no longer lives here. And the person who will live here next — the one who inherits your body, your money, your relationships and your work — is someone you have never asked about anything.</p>
+    <p><em>The Handoff</em> does the opposite of the usual advice. You are already very good at providing for people who aren’t you. This book points that capacity at the one who will inherit your life. It is a method, not a philosophy: a ninety-minute protocol for meeting that person, and practical rules for keeping faith with them where the payoff takes decades.</p>
+
+    <ol class="steps">
+      <li><strong>Pick a date</strong>, eight to twelve years out. Not a duration — a date.</li>
+      <li><strong>Describe their Tuesday</strong>, not their life: what hurts, who is in the house, the small pleasure in the afternoon.</li>
+      <li><strong>Ask what they will be relieved about</strong>, one domain at a time.</li>
+      <li><strong>Name what stands in the way</strong>, then let them write back to you.</li>
+    </ol>
+
+    <div class="domains">
+      <div class="domain"><h3>Body</h3><p>The one part of the estate you can’t delegate.</p></div>
+      <div class="domain"><h3>Money</h3><p>Decide once, with defaults, not willpower.</p></div>
+      <div class="domain"><h3>Relationships</h3><p>Assets that decay without deposits.</p></div>
+      <div class="domain"><h3>Craft</h3><p>The skill that hides its own progress.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <blockquote>“You’ve never met them. You will. Leave the place ready.”</blockquote>
+    <cite>— The Handoff</cite>
+  </div>
+</div>
+
+<section id="workbook" class="workbook">
+  <div class="wrap wb-grid">
+    <div>
+      <p class="eyebrow">Free companion</p>
+      <h2>The Handoff Workbook</h2>
+      <p>Every exercise from the book, turned into pages you can sit down with and fill in by hand. 27 pages, A4, free.</p>
+      <ol class="parts">
+        <li>The Estate Audit</li>
+        <li>The Interview</li>
+        <li>The Reply Letter</li>
+        <li>The Daily Handoff — a 90-day tracker</li>
+        <li>Decisions Without Feedback</li>
+        <li>Two Domains Worth a Page Each: body and skill</li>
+        <li>The Annual Review</li>
+        <li>Chapter by Chapter questions</li>
+        <li>The Years Ahead</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div id="signup">
+        <h3>Send me the workbook</h3>
+        <p style="font-size:17px;color:var(--muted);margin:0">Enter your email and you’ll get the PDF straight away, plus an occasional note from Michael. Unsubscribe any time.</p>
+        <form id="wb-form" novalidate>
+          <label class="field" for="fname">First name (optional)</label>
+          <input type="text" id="fname" name="first_name" autocomplete="given-name">
+          <label class="field" for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <label class="consent"><input type="checkbox" id="consent" required> <span>I agree to receive emails from Michael Gena about The Handoff. My address won’t be shared, and I can unsubscribe at any time.</span></label>
+          <button class="btn primary" type="submit">Get the workbook</button>
+          <div class="msg" id="msg" role="status"></div>
+        </form>
+      </div>
+      <div class="thanks" id="thanks">
+        <h3>It’s yours.</h3>
+        <p style="font-size:18px">Your download is ready below.<span id="inbox-note"> A copy is also on its way to your inbox.</span></p>
+        <a class="btn primary" href="The-Handoff-Workbook.pdf" download>Download the workbook (PDF)</a>
+        <p style="font-size:16px;color:var(--muted);margin-top:18px">Start with Part One, the Estate Audit. Use a pen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="author">
+  <div class="wrap author">
+    <img src="author.jpg" alt="Michael Gena">
+    <div>
+      <p class="eyebrow">The author</p>
+      <h2>Michael Gena</h2>
+      <p>Michael Gena writes about the decisions we make on behalf of people we’ve never met, starting with our future selves. <em>The Handoff</em> is his first book.</p>
+      <p>“I kept catching myself thanking a past version of me for risks I no longer remember taking. So I started asking the reverse: what would the person I’ll be in eleven years want from me today?”</p>
+      <div class="btns" style="margin-top:24px">
+        <a class="btn primary" style="background:var(--brown);color:var(--cream);border-color:var(--brown)" href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">Buy The Handoff on Amazon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Michael Gena</span>
+      <span><a href="mailto:mail@michaelgena.com">mail@michaelgena.com</a> · <a href="https://www.linkedin.com/company/michael-gena-%C2%B7-the-handoff/" target="_blank" rel="noopener">LinkedIn</a></span>
+    </div>
+    <p class="privacy">Privacy: if you sign up for the workbook, your name and email are used only to send you the workbook and occasional emails about the book. They are stored with our email provider, never sold or shared, and deleted on request. Write to mail@michaelgena.com to unsubscribe or ask for deletion.</p>
+  </div>
+</footer>
+
+<script>
+/* ---- Configuration ----------------------------------------------------
+   FORM_ACTION: the form endpoint from your email provider (Kit, MailerLite,
+   Buttondown, etc.). Leave empty until it is set up: the form then simply
+   reveals the download, without saving the address anywhere.
+   EMAIL_FIELD / NAME_FIELD: the field names your provider expects.
+------------------------------------------------------------------------- */
+const FORM_ACTION = "";
+const EMAIL_FIELD = "email";
+const NAME_FIELD  = "first_name";
+
+document.getElementById("wb-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  const email = document.getElementById("email").value.trim();
+  const name = document.getElementById("fname").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please enter a valid email address."; return; }
+  if (!document.getElementById("consent").checked) { msg.textContent = "Please tick the box to agree to receive emails."; return; }
+  msg.textContent = "";
+  if (FORM_ACTION) {
+    const data = new FormData();
+    data.append(EMAIL_FIELD, email);
+    if (name) data.append(NAME_FIELD, name);
+    try { await fetch(FORM_ACTION, { method: "POST", body: data, mode: "no-cors" }); }
+    catch (err) { /* still deliver the workbook */ }
+  }
+  if (!FORM_ACTION) document.getElementById("inbox-note").style.display = "none";
+  document.getElementById("signup").style.display = "none";
+  document.getElementById("thanks").style.display = "block";
+});
+</script>
+</body>
+</html>
