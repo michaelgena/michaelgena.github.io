@@ -197,7 +197,7 @@
       </div>
       <div class="thanks" id="thanks">
         <h3>It’s yours.</h3>
-        <p style="font-size:18px">Your download is ready below.<span id="inbox-note"> A copy is also on its way to your inbox.</span></p>
+        <p style="font-size:18px">Your download is ready below.<span id="inbox-note"> Check your inbox too: confirm your address and a copy will be sent there.</span></p>
         <a class="btn primary" href="The-Handoff-Workbook.pdf" download>Download the workbook (PDF)</a>
         <p style="font-size:16px;color:var(--muted);margin-top:18px">Start with Part One, the Estate Audit. Use a pen.</p>
       </div>
@@ -232,14 +232,14 @@
 
 <script>
 /* ---- Configuration ----------------------------------------------------
-   FORM_ACTION: the form endpoint from your email provider (Kit, MailerLite,
-   Buttondown, etc.). Leave empty until it is set up: the form then simply
-   reveals the download, without saving the address anywhere.
-   EMAIL_FIELD / NAME_FIELD: the field names your provider expects.
+   FORM_ACTION: your Kit form's action URL, e.g.
+   "https://app.kit.com/forms/1234567/subscriptions". Leave empty to just
+   reveal the download without saving the address anywhere.
+   EMAIL_FIELD / NAME_FIELD: the field names Kit expects (leave as they are).
 ------------------------------------------------------------------------- */
 const FORM_ACTION = "";
-const EMAIL_FIELD = "email";
-const NAME_FIELD  = "first_name";
+const EMAIL_FIELD = "email_address";
+const NAME_FIELD  = "fields[first_name]";
 
 document.getElementById("wb-form").addEventListener("submit", async (e) => {
   e.preventDefault();
