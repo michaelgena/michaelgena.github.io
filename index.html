@@ -184,7 +184,7 @@
     <div class="card">
       <div id="signup">
         <h3>Send me the workbook</h3>
-        <p style="font-size:17px;color:var(--muted);margin:0">Enter your email and you’ll get the PDF straight away, plus an occasional note from Michael. Unsubscribe any time.</p>
+        <p style="font-size:17px;color:var(--muted);margin:0">Enter your email and the PDF comes straight to your inbox, plus an occasional note from Michael. Unsubscribe any time.</p>
         <form id="wb-form" novalidate>
           <label class="field" for="fname">First name (optional)</label>
           <input type="text" id="fname" name="first_name" autocomplete="given-name">
@@ -196,10 +196,9 @@
         </form>
       </div>
       <div class="thanks" id="thanks">
-        <h3>It’s yours.</h3>
-        <p style="font-size:18px">Your download is ready below.<span id="inbox-note"> Check your inbox too: confirm your address and a copy will be sent there.</span></p>
-        <a class="btn primary" href="The-Handoff-Workbook.pdf" download>Download the workbook (PDF)</a>
-        <p style="font-size:16px;color:var(--muted);margin-top:18px">Start with Part One, the Estate Audit. Use a pen.</p>
+        <h3>Check your inbox.</h3>
+        <p style="font-size:18px">We’ve just sent an email to <strong id="sent-to"></strong>. Click the confirmation link in it and your workbook arrives straight away.</p>
+        <p style="font-size:16px;color:var(--muted);margin-top:14px">Nothing after a few minutes? Look in your spam or Promotions folder, or write to <a href="mailto:mail@michaelgena.com">mail@michaelgena.com</a>.</p>
       </div>
     </div>
   </div>
@@ -237,7 +236,7 @@
    reveal the download without saving the address anywhere.
    EMAIL_FIELD / NAME_FIELD: the field names Kit expects (leave as they are).
 ------------------------------------------------------------------------- */
-const FORM_ACTION = "";
+const FORM_ACTION = "https://app.kit.com/forms/10340243/subscriptions";
 const EMAIL_FIELD = "email_address";
 const NAME_FIELD  = "fields[first_name]";
 
@@ -256,7 +255,7 @@ document.getElementById("wb-form").addEventListener("submit", async (e) => {
     try { await fetch(FORM_ACTION, { method: "POST", body: data, mode: "no-cors" }); }
     catch (err) { /* still deliver the workbook */ }
   }
-  if (!FORM_ACTION) document.getElementById("inbox-note").style.display = "none";
+  document.getElementById("sent-to").textContent = email;
   document.getElementById("signup").style.display = "none";
   document.getElementById("thanks").style.display = "block";
 });
