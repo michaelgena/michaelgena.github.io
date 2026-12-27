@@ -258,6 +258,7 @@ document.getElementById("wb-form").addEventListener("submit", async (e) => {
   document.getElementById("sent-to").textContent = email;
   document.getElementById("signup").style.display = "none";
   document.getElementById("thanks").style.display = "block";
+  document.getElementById("year").textContent = new Date().getFullYear();
 });
 </script>
 </body>
