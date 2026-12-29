@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Handoff — Michael Gena</title>
+<link rel="canonical" href="https://michaelgena.com/">
 <meta name="description" content="The Handoff: What You Leave for the Person Who Inherits Your Life. A short, practical book and a free workbook by Michael Gena.">
 <meta property="og:title" content="The Handoff — Michael Gena">
 <meta property="og:description" content="In eleven years, someone will open your front door with your key. They inherited everything. They consented to nothing.">
@@ -122,7 +123,7 @@
         <p class="hook">In eleven years, someone will open your front door with your key and live with every decision you’re making this week. They inherited everything. They consented to nothing.</p>
         <div class="btns">
           <a class="btn primary" href="#workbook">Get the free workbook</a>
-          <a class="btn ghost" id="buy-hero" href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">Buy on Amazon</a>
+          <a class="btn ghost" id="buy-hero" data-goatcounter-click="amazon-home-top" data-goatcounter-title="Amazon link, top of homepage" href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">Buy on Amazon</a>
         </div>
         <div class="formats">Kindle and paperback</div>
       </div>
@@ -215,7 +216,7 @@
       <p>Michael Gena writes about the decisions we make on behalf of people we’ve never met, starting with our future selves. <em>The Handoff</em> is his first book.</p>
       <p>“I kept catching myself thanking a past version of me for risks I no longer remember taking. So I started asking the reverse: what would the person I’ll be in eleven years want from me today?”</p>
       <div class="btns" style="margin-top:24px">
-        <a class="btn primary" style="background:var(--brown);color:var(--cream);border-color:var(--brown)" href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">Buy The Handoff on Amazon</a>
+        <a class="btn primary" style="background:var(--brown);color:var(--cream);border-color:var(--brown)" data-goatcounter-click="amazon-home-book" data-goatcounter-title="Amazon link, lower on homepage" href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">Buy The Handoff on Amazon</a>
       </div>
     </div>
   </div>
@@ -227,7 +228,7 @@
       <span>© <span id="year">2026</span> Michael Gena</span>
       <span><a href="mailto:mail@michaelgena.com">mail@michaelgena.com</a> · <a href="https://www.linkedin.com/company/michael-gena-%C2%B7-the-handoff/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/mgena/" target="_blank" rel="noopener">Instagram</a></span>
     </div>
-    <p class="privacy">Privacy: if you sign up for the workbook, your name and email are used only to send you the workbook and occasional emails about the book. They are stored with our email provider, never sold or shared, and deleted on request. Write to mail@michaelgena.com to unsubscribe or ask for deletion.</p>
+    <p class="privacy">Privacy: if you sign up for the workbook, your name and email are used only to send you the workbook and occasional emails about the book. They are stored with our email provider, never sold or shared, and deleted on request. Write to mail@michaelgena.com to unsubscribe or ask for deletion. Visits and a few button presses are counted anonymously with GoatCounter, without cookies. What you write in the Interview is never sent.</p>
   </div>
 </footer>
 
@@ -235,6 +236,8 @@
 /* Footer year: always the current year */
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* Counts a button press in GoatCounter. Sends only the name of the button, never anything typed. */
+function hit(path, title) { try { window.goatcounter.count({ path, title, event: true }); } catch (e) {} }
 /* ---- Configuration ----------------------------------------------------
    FORM_ACTION: your Kit form's action URL, e.g.
    "https://app.kit.com/forms/1234567/subscriptions". Leave empty to just
@@ -260,10 +263,13 @@ document.getElementById("wb-form").addEventListener("submit", async (e) => {
     try { await fetch(FORM_ACTION, { method: "POST", body: data, mode: "no-cors" }); }
     catch (err) { /* still deliver the workbook */ }
   }
+  hit(location.pathname.includes("interview") ? "signup-interview" : "signup-home", "Workbook sign-up form sent");
   document.getElementById("sent-to").textContent = email;
   document.getElementById("signup").style.display = "none";
   document.getElementById("thanks").style.display = "block";
 });
 </script>
+<script data-goatcounter="https://michaelgena.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -242,7 +242,7 @@
       <div class="q"><label for="letter" id="letterlab">Dear me, back then,</label><textarea id="letter" data-k="letter" rows="12"></textarea></div>
       <h2 style="margin-top:48px">Keep what you wrote</h2>
       <p>Put a reminder in your calendar to read it again in a year.</p>
-      <div class="btns"><button type="button" class="btn dark" id="print">Print or save as PDF</button><button type="button" class="btn line" id="copy">Copy my answers</button></div>
+      <div class="btns"><button type="button" class="btn dark" id="pdf">Save as PDF</button><button type="button" class="btn line" id="copy">Copy my answers</button></div>
       <p class="status" id="st" role="status"></p>
       <button type="button" class="textbtn" id="clear">Delete my answers from this device</button>
     </div>
@@ -274,7 +274,7 @@
         <p class="eyebrow">Free workbook</p>
         <h2>What to do with what you found</h2>
         <p>The Interview is Part Two of <em>The Handoff Workbook</em>. The other eight parts help you act on it: an audit of what you’ve already inherited, a 90-day tracker, a card for long-range decisions, and a yearly review. 27 pages, A4, free by email.</p>
-        <p>Or go straight to <a href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">the book on Amazon</a>, in Kindle and paperback.</p>
+        <p>Or go straight to <a data-goatcounter-click="amazon-interview" data-goatcounter-title="Amazon link, Interview page" href="https://www.amazon.com/dp/B0HK926PTH" target="_blank" rel="noopener">the book on Amazon</a>, in Kindle and paperback.</p>
       </div>
 
     <div class="card">
@@ -307,7 +307,7 @@
       <span>© <span id="year">2026</span> Michael Gena</span>
       <span><a href="mailto:mail@michaelgena.com">mail@michaelgena.com</a> · <a href="https://www.linkedin.com/company/michael-gena-%C2%B7-the-handoff/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/mgena/" target="_blank" rel="noopener">Instagram</a></span>
     </div>
-    <p class="privacy">Privacy: if you sign up for the workbook, your name and email are used only to send you the workbook and occasional emails about the book. They are stored with our email provider, never sold or shared, and deleted on request. Write to mail@michaelgena.com to unsubscribe or ask for deletion.</p>
+    <p class="privacy">Privacy: if you sign up for the workbook, your name and email are used only to send you the workbook and occasional emails about the book. They are stored with our email provider, never sold or shared, and deleted on request. Write to mail@michaelgena.com to unsubscribe or ask for deletion. Visits and a few button presses are counted anonymously with GoatCounter, without cookies. What you write in the Interview is never sent.</p>
   </div>
 </footer>
 <div id="sheet"></div>
@@ -388,9 +388,67 @@ function sheet() {
   answers().forEach(([h, rows]) => { el("h2", h); rows.forEach(([q, v]) => { if (q) el("p", q, "k"); el("p", v.trim()); }); });
 }
 addEventListener("beforeprint", sheet);
-$("print").onclick = () => { if (!answers().length) { $("st").textContent = "There’s nothing written yet."; return; } sheet(); print(); };
+/* Builds the PDF on the device: each page is drawn, then wrapped in a small PDF file. Nothing is uploaded. */
+function makePdf() {
+  const W = 1240, H = 1754, M = 130, cv = document.createElement("canvas"), x = cv.getContext("2d"), pages = [];
+  cv.width = W; cv.height = H; let y = 0;
+  const font = (px, st) => (st || "") + " " + px + 'px "Crimson Text", Georgia, serif';
+  const fresh = () => { x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H); y = M; };
+  const flush = () => pages.push(atob(cv.toDataURL("image/jpeg", 0.88).split(",")[1]));
+  const line = (t, px, col, st) => { const h = px * 1.45; if (y + h > H - M) { flush(); fresh(); } x.font = font(px, st); x.fillStyle = col; x.textBaseline = "top"; x.fillText(t, M, y); y += h; };
+  const text = (t, px, col, st) => {
+    x.font = font(px, st);
+    t.split("\n").forEach(par => {
+      let cur = "";
+      par.split(/\s+/).forEach(w => {
+        while (x.measureText(w).width > W - 2 * M) {
+          let n = w.length; while (n > 1 && x.measureText(w.slice(0, n)).width > W - 2 * M) n--;
+          if (cur) line(cur, px, col, st); line(w.slice(0, n), px, col, st); w = w.slice(n); cur = ""; x.font = font(px, st);
+        }
+        const tr = cur ? cur + " " + w : w;
+        if (x.measureText(tr).width > W - 2 * M) { line(cur, px, col, st); cur = w; x.font = font(px, st); } else cur = tr;
+      });
+      line(cur, px, col, st); x.font = font(px, st);
+    });
+  };
+  fresh();
+  text("The Interview", 60, "#3f322f", "600"); text("From The Handoff by Michael Gena · michaelgena.com", 26, "#6d5d58");
+  answers().forEach(([h, rows]) => {
+    y += 44; if (y > H - M - 220) { flush(); fresh(); }
+    text(h, 42, "#3f322f", "600"); y += 8;
+    rows.forEach(([q, v]) => { if (q) { if (y > H - M - 110) { flush(); fresh(); } text(q, 27, "#6d5d58", "italic"); } text(v.trim(), 32, "#2b2321"); y += 18; });
+  });
+  flush();
+  let out = "%PDF-1.4\n"; const off = [], obj = b => { off.push(out.length); out += off.length + " 0 obj\n" + b + "\nendobj\n"; };
+  obj("<< /Type /Catalog /Pages 2 0 R >>");
+  obj("<< /Type /Pages /Count " + pages.length + " /Kids [" + pages.map((_, i) => (3 + i * 3) + " 0 R").join(" ") + "] >>");
+  pages.forEach((d, i) => {
+    const n = 3 + i * 3, c = "q 595 0 0 842 0 0 cm /I Do Q";
+    obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I " + (n + 2) + " 0 R >> >> /Contents " + (n + 1) + " 0 R >>");
+    obj("<< /Length " + c.length + " >>\nstream\n" + c + "\nendstream");
+    obj("<< /Type /XObject /Subtype /Image /Width " + W + " /Height " + H + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + d.length + " >>\nstream\n" + d + "\nendstream");
+  });
+  const at = out.length;
+  out += "xref\n0 " + (off.length + 1) + "\n0000000000 65535 f \n" + off.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + "trailer\n<< /Size " + (off.length + 1) + " /Root 1 0 R >>\nstartxref\n" + at + "\n%%EOF";
+  const u = new Uint8Array(out.length); for (let i = 0; i < u.length; i++) u[i] = out.charCodeAt(i);
+  return new File([u], "The-Interview.pdf", { type: "application/pdf" });
+}
+function download(f) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  $("st").textContent = "Your PDF should be in your downloads. If nothing was saved, use Copy my answers instead.";
+}
+$("pdf").onclick = () => {
+  if (!answers().length) { $("st").textContent = "There’s nothing written yet."; return; }
+  let f; try { f = makePdf(); } catch (e) { $("st").textContent = "The PDF didn’t work in this browser. Use Copy my answers instead."; return; }
+  hit("interview-pdf", "Interview: Save as PDF");
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+    $("st").textContent = "Choose where to keep it: save it to your files, print it, or send it to yourself.";
+    navigator.share({ files: [f] }).catch(e => { if (e.name !== "AbortError") download(f); });
+  } else download(f);
+};
 async function copy(text, where, ok) { try { await navigator.clipboard.writeText(text); $(where).textContent = ok; } catch (e) { $(where).textContent = "Your browser blocked copying. The page address is michaelgena.com/interview.html"; } }
-$("copy").onclick = () => { const t = asText(); if (!t) { $("st").textContent = "There’s nothing written yet."; return; } navigator.clipboard.writeText(t).then(() => $("st").textContent = "Copied. Paste it somewhere you’ll find it again.", () => $("st").textContent = "Your browser blocked copying. Use Print or save as PDF instead."); };
+$("copy").onclick = () => { const t = asText(); if (!t) { $("st").textContent = "There’s nothing written yet."; return; } hit("interview-copy", "Interview: Copy my answers"); navigator.clipboard.writeText(t).then(() => $("st").textContent = "Copied. Paste it somewhere you’ll find it again.", () => $("st").textContent = "Your browser blocked copying. Use Save as PDF instead."); };
 let sure = 0;
 $("clear").onclick = () => {
   if (Date.now() - sure > 6000) { sure = Date.now(); $("st").textContent = "This can’t be undone. Press delete again to confirm."; return; }
@@ -399,11 +457,14 @@ $("clear").onclick = () => {
   people(); obst(); ages(); $("sheet").textContent = ""; $("st").textContent = "Deleted.";
 };
 $("share").onclick = () => {
+  hit("interview-share", "Interview: Send it to one person");
   const url = "https://michaelgena.com/interview.html", text = "I did this and thought of you. It takes about ninety minutes.";
   if (navigator.share) navigator.share({ title: "Meet the person who inherits your life", text, url }).catch(() => {});
   else copy(text + " " + url, "sst", "Link copied. Paste it into a message.");
 };
 
+/* Counts a button press in GoatCounter. Sends only the name of the button, never anything typed. */
+function hit(path, title) { try { window.goatcounter.count({ path, title, event: true }); } catch (e) {} }
 /* ---- Configuration ----------------------------------------------------
    FORM_ACTION: your Kit form's action URL, e.g.
    "https://app.kit.com/forms/1234567/subscriptions". Leave empty to just
@@ -429,10 +490,13 @@ document.getElementById("wb-form").addEventListener("submit", async (e) => {
     try { await fetch(FORM_ACTION, { method: "POST", body: data, mode: "no-cors" }); }
     catch (err) { /* still deliver the workbook */ }
   }
+  hit(location.pathname.includes("interview") ? "signup-interview" : "signup-home", "Workbook sign-up form sent");
   document.getElementById("sent-to").textContent = email;
   document.getElementById("signup").style.display = "none";
   document.getElementById("thanks").style.display = "block";
 });
 </script>
+<script data-goatcounter="https://michaelgena.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
